@@ -7,6 +7,7 @@ export default function Footer() {
                 <p>
                     <span className="text-amber">$</span> exit — © {new Date().getFullYear()} Bagja Lazwardi
                 </p>
+                <a href="./" className="text-body transition-colors hover:text-amber">walk through the 3D room</a>
                 <p className="tnum">react · tailwind · github pages</p>
             </div>
         </footer>

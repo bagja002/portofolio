@@ -1,17 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-
-const EMAIL = 'barjafaskan9@gmail.com';
-
-const channels = [
-    { key: 'email', value: EMAIL, href: `mailto:${EMAIL}` },
-    { key: 'github', value: 'github.com/bagja002', href: 'https://github.com/bagja002' },
-    {
-        key: 'linkedin',
-        value: 'in/bagja-lazwardi-221935174',
-        href: 'https://www.linkedin.com/in/bagja-lazwardi-221935174/',
-    },
-];
+import { EMAIL, channels } from '../content/portfolio';
 
 export default function Contact() {
     return (

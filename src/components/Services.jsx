@@ -1,28 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-
-const capabilities = [
-    {
-        name: 'fullstack',
-        title: 'Fullstack Development',
-        detail: 'End-to-end applications on Next.js, Node.js, and Go — from schema through to deployed interface.',
-    },
-    {
-        name: 'backend',
-        title: 'Backend Engineering',
-        detail: 'Service architecture and REST APIs sized for real traffic, with the operational detail handled.',
-    },
-    {
-        name: 'data',
-        title: 'Data Analysis',
-        detail: 'Turning operational datasets into the figures a decision actually rests on.',
-    },
-    {
-        name: 'ai',
-        title: 'AI Integration',
-        detail: 'Machine learning models and LLMs applied where they earn their place in a system.',
-    },
-];
+import { capabilities } from '../content/portfolio';
 
 export default function Services() {
     return (

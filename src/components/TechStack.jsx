@@ -1,28 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-
-const groups = [
-    {
-        name: 'languages',
-        items: ['Go', 'TypeScript', 'JavaScript', 'Python', 'PHP', 'SQL', 'C++', 'HTML/CSS'],
-    },
-    {
-        name: 'frameworks',
-        items: ['Fiber', 'Next.js', 'FastAPI', 'Flask', 'Laravel', 'TailwindCSS', 'Shadcn UI', 'Material-UI', 'Bootstrap', 'Framer Motion'],
-    },
-    {
-        name: 'infrastructure',
-        items: ['Docker', 'Linux', 'Nginx', 'GCP', 'GitHub Actions', 'Git'],
-    },
-    {
-        name: 'datastores',
-        items: ['MySQL', 'PostgreSQL', 'MongoDB', 'Redis'],
-    },
-    {
-        name: 'tooling',
-        items: ['VS Code', 'Claude Code', 'GitHub Copilot', 'Codex', 'Antigravity', 'ChatGPT'],
-    },
-];
+import { stack as groups } from '../content/portfolio';
 
 export default function TechStack() {
     return (

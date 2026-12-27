@@ -1,0 +1,6 @@
+__pycache__/
+*-light.npy
+*-clean.npy
+# rebuilt by the scripts
+*.blend
+*.blend1

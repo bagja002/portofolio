@@ -1,14 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-
-const status = [
-    ['role', 'Information System Logic Analyst'],
-    ['org', 'KKP · BPPSDM — Ministry of Marine Affairs and Fisheries'],
-    ['since', '2020'],
-    ['shipped', '8 systems in production'],
-    ['location', 'Jakarta, Indonesia · GMT+7'],
-    ['available', 'yes — full-time or contract'],
-];
+import { status } from '../content/portfolio';
 
 export default function Hero() {
     const scrollTo = (e, href) => {

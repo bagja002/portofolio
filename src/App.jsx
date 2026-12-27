@@ -1,32 +1,24 @@
-import React from 'react';
-import { MotionConfig } from 'framer-motion';
-import Navbar from './components/Navbar';
-import Hero from './components/Hero';
-import About from './components/About';
-import Services from './components/Services';
-import TechStack from './components/TechStack';
-import Projects from './components/Projects';
-import Contact from './components/Contact';
-import Footer from './components/Footer';
+import { Suspense, lazy, useState } from 'react';
 
-function App() {
-  return (
-    // reducedMotion="user" hands the whole page over to the OS setting.
-    <MotionConfig reducedMotion="user">
-      <div className="min-h-screen bg-ink-950">
-        <Navbar />
-        <main>
-          <Hero />
-          <About />
-          <Services />
-          <TechStack />
-          <Projects />
-          <Contact />
-        </main>
-        <Footer />
-      </div>
-    </MotionConfig>
-  );
+const Room = lazy(() => import('./room/Room'));
+const Classic = lazy(() => import('./Classic'));
+
+function hasWebGL() {
+  try {
+    return Boolean(document.createElement('canvas').getContext('webgl2'));
+  } catch {
+    return false;
+  }
 }
 
-export default App;
+/** The room is the portfolio; the page version serves readers who cannot or would rather not walk. */
+export default function App() {
+  const [page, setPage] = useState(
+    () => new URLSearchParams(window.location.search).get('view') === 'page' || !hasWebGL(),
+  );
+  return (
+    <Suspense fallback={null}>
+      {page ? <Classic /> : <Room onFail={() => setPage(true)} />}
+    </Suspense>
+  );
+}
