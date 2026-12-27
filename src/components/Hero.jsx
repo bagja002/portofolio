@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { status } from '../content/portfolio';
+import { intro, status } from '../content/portfolio';
 
 export default function Hero() {
     const scrollTo = (e, href) => {
@@ -22,14 +22,11 @@ export default function Hero() {
                 </h1>
 
                 <p className="mt-3 text-base text-dim sm:text-lg">
-                    s.mat · backend &amp; systems engineer
+                    s.mat · pengembang backend &amp; sistem
                 </p>
 
                 <p className="mt-8 max-w-[68ch] text-body">
-                    Builds the information systems that issue certificates, run competency
-                    examinations, and track budget realisation across Indonesia&apos;s marine
-                    and fisheries sector. System integration, service architecture, and the
-                    unglamorous reliability that public infrastructure runs on.
+                    {intro}
                 </p>
             </motion.div>
 
@@ -61,7 +58,7 @@ export default function Hero() {
                         {status.map(([key, value]) => (
                             <div key={key} className="grid gap-x-4 sm:grid-cols-[6.5rem_1fr]">
                                 <dt className="text-dim">{key}</dt>
-                                <dd className={key === 'available' ? 'text-amber' : 'text-body'}>
+                                <dd className={key === 'tersedia' ? 'text-amber' : 'text-body'}>
                                     {value}
                                 </dd>
                             </div>
@@ -81,14 +78,14 @@ export default function Hero() {
                     onClick={(e) => scrollTo(e, '#projects')}
                     className="inline-flex w-fit items-center gap-2.5 border border-amber px-5 py-2.5 text-amber transition-colors hover:bg-amber hover:text-void"
                 >
-                    open ./register
+                    buka ./karya
                 </a>
                 <a
                     href="#contact"
                     onClick={(e) => scrollTo(e, '#contact')}
                     className="inline-flex w-fit items-center gap-2.5 border border-rule px-5 py-2.5 text-body transition-colors hover:border-rule-lit hover:text-bright"
                 >
-                    mail bagja
+                    tulis ke bagja
                 </a>
             </motion.div>
 

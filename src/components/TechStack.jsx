@@ -13,7 +13,7 @@ export default function TechStack() {
                     viewport={{ once: true, margin: '-80px' }}
                     className="cmd"
                 >
-                    stack --list
+                    perkakas --daftar
                 </motion.p>
 
                 <div className="mt-10 grid gap-4 md:grid-cols-2">
@@ -24,7 +24,7 @@ export default function TechStack() {
                             whileInView={{ opacity: 1, y: 0 }}
                             transition={{ duration: 0.4, delay: i * 0.05 }}
                             viewport={{ once: true, margin: '-60px' }}
-                            className={`frame ${group.name === 'tooling' ? 'md:col-span-2' : ''}`}
+                            className={`frame ${group.name === 'alat kerja' ? 'md:col-span-2' : ''}`}
                         >
                             <span className="frame-label">
                                 {group.name}

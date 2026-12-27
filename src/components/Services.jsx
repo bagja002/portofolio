@@ -13,7 +13,7 @@ export default function Services() {
                     viewport={{ once: true, margin: '-80px' }}
                     className="cmd"
                 >
-                    ls ./capabilities
+                    ls ./keahlian
                 </motion.p>
 
                 <div className="mt-10 max-w-[80ch]">

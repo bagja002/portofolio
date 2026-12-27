@@ -1,6 +1,6 @@
 # Bagja Lazwardi, portfolio
 
-You arrive on a fishing boat, walk ashore to **Bagja's Garage**, meet Bagja at his desk, and read
+You arrive on a fishing boat, walk ashore to **Garasi Bagja**, meet Bagja at his desk, and read
 the portfolio in six books whose pages turn. First or third person, in the browser. The original
 scrolling page is still there at `?view=page`, and is what browsers without WebGL 2 get.
 

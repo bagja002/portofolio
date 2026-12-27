@@ -17,7 +17,7 @@ export default function About() {
                     viewport={{ once: true, margin: '-80px' }}
                     className="cmd"
                 >
-                    cat ./about.log
+                    cat ./tentang.log
                 </motion.p>
 
                 <div className="mt-10 max-w-[80ch]">

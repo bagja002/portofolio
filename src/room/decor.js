@@ -27,9 +27,9 @@ export function createDecor(screens = []) {
       x.font = '600 208px "IBM Plex Serif", Georgia, serif';
       x.fillText('Bagja Lazwardi', 74, h * 0.5);
       x.font = '500 56px "IBM Plex Mono", monospace';
-      x.fillText('backend & systems engineer', 78, h * 0.71);
+      x.fillText('pengembang backend & sistem', 78, h * 0.71);
       x.font = '600 46px "IBM Plex Mono", monospace';
-      x.fillText('6 volumes in this room', 78, h * 0.935);
+      x.fillText('6 buku di ruangan ini', 78, h * 0.935);
     }, { transparent: false });
     m.material.color.setScalar(0.72);
     return m;
@@ -68,9 +68,9 @@ export function createDecor(screens = []) {
   stencil(4.1, 1.14, 1620, (x, w, h) => {
     x.fillStyle = '#1f3335';
     x.font = '600 250px "IBM Plex Mono", monospace';
-    x.fillText('8 systems', 0, h * 0.5);
+    x.fillText('8 sistem', 0, h * 0.5);
     x.font = '600 105px "IBM Plex Mono", monospace';
-    x.fillText('in production', 8, h * 0.82);
+    x.fillText('sudah dipakai', 8, h * 0.82);
   }, [4.8, 3.6, -8.965], [0, 0, 0]);
   stencil(3.4, 1.2, 1020, (x, w, h) => {
     x.fillStyle = '#1f3335';
@@ -97,7 +97,7 @@ export function createDecor(screens = []) {
     node('next.js', 230, 340);
     node('gateway', 640, 340);
     line([355, 340], [515, 340]);
-    [['cert', 160], ['exam', 340], ['budget', 520]].forEach(([t, y]) => {
+    [['sertif', 160], ['ujian', 340], ['dana', 520]].forEach(([t, y]) => {
       node(t, 1060, y, 220);
       line([765, 340], [860, 340], [860, y], [950, y]);
       line([1170, y], [1270, y]);
@@ -111,8 +111,8 @@ export function createDecor(screens = []) {
     x.ellipse(1060, 160, 170, 92, -0.05, 0, 7);
     x.stroke();
     x.fillText('BSRE?', 860, 60);
-    x.fillText('but why?', 90, 610);
-    line([110, 632], [310, 624]);
+    x.fillText('tapi kenapa?', 90, 610);
+    line([110, 632], [405, 620]);
   }, { opacity: 0.85, depthWrite: false });
   board.position.set(0, 1.94, -8.868);
   g.add(board);
@@ -125,8 +125,8 @@ export function createDecor(screens = []) {
       x.fillStyle = '#f0a92e';
       x.font = '500 27px "IBM Plex Mono", monospace';
       const lines = n
-        ? ['$ docker compose ps', 'gateway    running', 'cert       running', 'exam       running', 'budget     running', '', '$ _']
-        : ['$ ls ./capabilities', 'fullstack/  backend/', 'data/       ai/', '', '$ whoami', 'bagja', '$ _'];
+        ? ['$ docker compose ps', 'gateway    running', 'sertif     running', 'ujian      running', 'dana       running', '', '$ _']
+        : ['$ ls ./keahlian', 'fullstack/  backend/', 'data/       ai/', '', '$ whoami', 'bagja', '$ _'];
       lines.forEach((l, i) => x.fillText(l, 34, 58 + i * 46));
     }, { transparent: false });
     m.material.color.setScalar(1.7);

@@ -544,7 +544,7 @@ def quay():
     # the thread to follow: paint on the ground, bulbs overhead
     for x in (28.6, 23.2, 20.6, 18.0, 15.4):
         arrow('paint', 1.5, .52, (x, 0, .004), (0, 0, 90))
-    for line, x in (("BAGJA'S", 25.55), ('GARAGE', 26.55)):
+    for line, x in (('GARASI', 25.55), ('BAGJA', 26.55)):
         b.text('paint', line, 1.05, .002, (x, 0, .002), (-90, 0, 90), bold=.02, space=1.05)
     for s in (-1, 1):
         poles = [(28.6, s * 3.7), (22.2, s * 3.7), (16.2, s * 3.9)]
@@ -567,11 +567,11 @@ def quay():
         b.cyl('walnut', .07, 3.05, r2=.055, seg=12)
         b.ball('paint', .09, (0, 0, 3.03), seg=14)
         with b.at((0, 0, 0), (0, 0, 118)):
-            pointer("BAGJA'S GARAGE", 'paint', 'black', 2.42, 0, 2.25, .42, .2)
+            pointer('GARASI BAGJA', 'paint', 'black', 2.42, 0, 2.25, .42, .2)
         with b.at((0, 0, 0), (0, 0, 75)):
-            pointer('FISH AUCTION', 'cream', 'hull', 2.02, 0, 1.6, .28, .14)
+            pointer('LELANG IKAN', 'cream', 'hull', 2.02, 0, 1.6, .28, .14)
         with b.at((0, 0, 0), (0, 0, 97)):
-            pointer('ICE PLANT', 'cream', 'hull', 1.68, 0, 1.25, .28, .14)
+            pointer('PABRIK ES', 'cream', 'hull', 1.68, 0, 1.25, .28, .14)
         for i in range(9):
             a = i * .7
             b.ball('walnut', U(.08, .15), (.17 * math.cos(a), .17 * math.sin(a), -.06), seg=8, squash=.8)
@@ -581,7 +581,7 @@ def quay():
             b.box('walnut', (.78, .03, 1.1), (0, s * .22, 0), (s * 12, 0, 0))
         with b.at((0, -.237, 0), (-12, 0, 0)):
             b.box('signboard', (.68, .01, .92), (0, -.002, .12), bevel=0)
-            for t, z, sz, mat in (('COME IN', .8, .15, 'cream'), ('6 books', .58, .1, 'paint'), ('1 engineer', .43, .1, 'paint'), ('hot coffee', .28, .1, 'paint')):
+            for t, z, sz, mat in (('MASUK', .8, .15, 'cream'), ('6 buku', .58, .1, 'paint'), ('1 orang IT', .43, .1, 'paint'), ('kopi panas', .28, .1, 'paint')):
                 b.text(mat, t, sz, .006, (0, -.006, z), bold=.02)
         b.solid(.7, .55, 1.0)
 
@@ -688,9 +688,9 @@ def shopfront():
             b.box('paint', (9.7, .2, .08), (0, -.17, z), bevel=.01)
         for s in (-1, 1):
             b.box('paint', (.08, .2, 1.6), (s * 4.81, -.17, 4.88), bevel=.01)
-        b.text('hullred', "BAGJA'S GARAGE", 1.02, .1, (0, -.24, 5.42), bold=.045, space=1.02)
-        b.text('cream', "BAGJA'S GARAGE", 1.02, .03, (0, -.34, 5.42), bold=.028, space=1.035)
-        b.text('paint', 'BACKEND  &  SYSTEMS  ENGINEER', .25, .02, (0, -.24, 5.07), bold=.02, space=1.25)
+        b.text('hullred', 'GARASI BAGJA', 1.12, .1, (0, -.24, 5.42), bold=.045, space=1.02)
+        b.text('cream', 'GARASI BAGJA', 1.12, .03, (0, -.34, 5.42), bold=.028, space=1.035)
+        b.text('paint', 'PENGEMBANG  BACKEND  &  SISTEM', .25, .02, (0, -.24, 5.07), bold=.02, space=1.25)
         for x in (-3.9, -1.95, 0, 1.95, 3.9):                                     # swan-neck lamps
             b.tube('black', [(x, -.05, 6.75), (x, -.35, 6.98), (x, -.75, 6.98), (x, -.98, 6.84)], .02, seg=8)
             with b.at((x, -1.0, 6.84), (-24, 0, 0)):
@@ -714,7 +714,7 @@ def shopfront():
         # beside the door
         with b.at((-4.55, -.09, 2.0)):
             b.box('black', (1.0, .06, .5), bevel=.02)
-            b.text('neon', 'OPEN', .3, .02, (0, -.03, .14), bold=.0, space=1.1)
+            b.text('neon', 'BUKA', .3, .02, (0, -.03, .14), bold=.0, space=1.1)
             b.tube('neon', [(-.44, -.05, .06), (.44, -.05, .06), (.44, -.05, .44), (-.44, -.05, .44)], .01, seg=6, closed=True)
         with b.at((4.4, -.06, 1.35), (0, 0, 0)):
             for x, z, w, h, mat in ((0, 0, .42, .6, 'paper'), (.5, .12, .36, .5, 'cover3'), (.02, .68, .4, .3, 'cover1')):

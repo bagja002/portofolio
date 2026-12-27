@@ -3,8 +3,8 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { projects } from '../content/portfolio';
 
 const filters = [
-    { flag: '--all', value: 'all' },
-    { flag: '--systems', value: 'systems' },
+    { flag: '--semua', value: 'all' },
+    { flag: '--sistem', value: 'systems' },
     { flag: '--data', value: 'data' },
     { flag: '--demo', value: 'demo' },
 ];
@@ -29,7 +29,7 @@ export default function Projects() {
                     viewport={{ once: true, margin: '-80px' }}
                     className="flex flex-wrap items-baseline gap-x-3 gap-y-2"
                 >
-                    <p className="cmd">cat ./register</p>
+                    <p className="cmd">cat ./karya</p>
                     {filters.map(({ flag, value }) => (
                         <button
                             key={value}
@@ -47,9 +47,9 @@ export default function Projects() {
                 {/* Column header — the alignment below is real, not decorative. */}
                 <div className={`label mt-10 hidden gap-x-6 border-b border-rule-lit pb-2 ${COLS} md:grid`}>
                     <span>ref</span>
-                    <span>year</span>
-                    <span>client</span>
-                    <span>system</span>
+                    <span>tahun</span>
+                    <span>klien</span>
+                    <span>sistem</span>
                 </div>
 
                 <motion.div layout>
@@ -80,7 +80,7 @@ export default function Projects() {
                                         <div className="mt-4 max-w-lg border border-rule">
                                             <img
                                                 src={project.image}
-                                                alt={`${project.title} interface`}
+                                                alt={`Tampilan ${project.title}`}
                                                 loading="lazy"
                                                 className="aspect-[16/10] w-full object-cover object-top opacity-80 transition-opacity duration-300 group-hover:opacity-100"
                                             />
@@ -100,7 +100,7 @@ export default function Projects() {
                                         className="mt-4 inline-flex items-center gap-2 text-body transition-colors hover:text-amber"
                                     >
                                         <span className="text-amber">&gt;</span>
-                                        open
+                                        buka
                                     </a>
                                 </div>
                             </motion.article>

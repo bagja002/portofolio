@@ -3,11 +3,11 @@ import { Menu, X } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 
 const navLinks = [
-    { name: 'about', href: '#about' },
-    { name: 'capabilities', href: '#skills' },
-    { name: 'stack', href: '#stack' },
-    { name: 'register', href: '#projects' },
-    { name: 'contact', href: '#contact' },
+    { name: 'tentang', href: '#about' },
+    { name: 'keahlian', href: '#skills' },
+    { name: 'perkakas', href: '#stack' },
+    { name: 'karya', href: '#projects' },
+    { name: 'kontak', href: '#contact' },
 ];
 
 export default function Navbar() {
@@ -52,7 +52,7 @@ export default function Navbar() {
                 >
                     <span className="font-semibold text-amber">~</span>
                     <span className="text-bright">bagja.lazwardi</span>
-                    <span className="hidden text-dim sm:inline">/ system register</span>
+                    <span className="hidden text-dim sm:inline">/ daftar sistem</span>
                 </a>
 
                 <nav className="hidden items-center gap-5 md:flex">
@@ -72,7 +72,7 @@ export default function Navbar() {
 
                 <button
                     onClick={() => setIsOpen(!isOpen)}
-                    aria-label={isOpen ? 'Close menu' : 'Open menu'}
+                    aria-label={isOpen ? 'Tutup menu' : 'Buka menu'}
                     aria-expanded={isOpen}
                     className="text-body transition-colors hover:text-amber md:hidden"
                 >

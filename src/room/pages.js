@@ -164,7 +164,7 @@ const strokes = (ctx, color = INK, w = 4) => {
 const diagrams = {
   /** A request falling through the layers. */
   fullstack({ ctx }) {
-    ['interface', 'service', 'schema'].forEach((name, i) => {
+    ['antarmuka', 'layanan', 'skema'].forEach((name, i) => {
       const y = 420 + i * 230;
       strokes(ctx);
       ctx.beginPath();
@@ -388,19 +388,19 @@ const special = {
     text: status.map((r) => r.join(': ')).join('. '),
     draw(ink) {
       ink.y = 176;
-      ink.title('The particulars', 66);
-      ink.body('For those who turn straight to the page with the facts. I do it too.', { ...TEXT, color: SOFT });
+      ink.title('Data singkat', 66);
+      ink.body('Untuk yang langsung membuka halaman berisi fakta. Saya juga begitu.', { ...TEXT, color: SOFT });
       ink.rule(18);
-      status.forEach(([k, v]) => ink.pair(k, v, k === 'available' ? SPOT : INK));
+      status.forEach(([k, v]) => ink.pair(k, v, k === 'tersedia' ? SPOT : INK));
     },
   },
   write: {
-    text: `Write to ${EMAIL}`,
+    text: `Tulis ke ${EMAIL}`,
     links: [{ label: EMAIL, href: `mailto:${EMAIL}` }],
     draw(ink) {
       ink.y = 330;
-      ink.title('Write to me', 84);
-      ink.body('One address, one reader. It goes straight to me, and I read everything that isn’t an invoice for something I never ordered.', TEXT);
+      ink.title('Tulis ke saya', 84);
+      ink.body('Satu alamat, satu pembaca. Langsung sampai ke saya, dan semuanya saya baca, kecuali tagihan untuk barang yang tidak pernah saya pesan.', TEXT);
       ink.y += 20;
       ink.link(EMAIL, { href: `mailto:${EMAIL}` }, { size: 50 });
       ink.y += 60;
@@ -408,16 +408,16 @@ const special = {
     },
   },
   elsewhere: {
-    text: 'Elsewhere: GitHub and LinkedIn.',
+    text: 'Di tempat lain: GitHub dan LinkedIn.',
     links: channels.slice(1).map((c) => ({ label: c.key, href: c.href })),
     draw(ink) {
       ink.y = 176;
-      ink.title('Elsewhere', 66);
-      ink.body('The code that is allowed to be public lives on GitHub. Most of my working days happen in private repositories, so please don’t judge the garden by what grows over the fence.', TEXT);
+      ink.title('Di tempat lain', 66);
+      ink.body('Kode yang boleh dilihat umum ada di GitHub. Sebagian besar hari kerja saya terjadi di repositori privat, jadi jangan menilai kebunnya dari yang tumbuh melewati pagar.', TEXT);
       ink.link('GitHub', { href: channels[1].href }, { size: 50 });
       ink.y += 16;
       ink.note(channels[1].value, { after: 40 });
-      ink.body('The version of me that owns an ironed shirt is on LinkedIn.', TEXT);
+      ink.body('Versi saya yang kemejanya disetrika ada di LinkedIn.', TEXT);
       ink.link('LinkedIn', { href: channels[2].href }, { size: 50 });
       ink.y += 16;
       ink.note(channels[2].value);
@@ -426,11 +426,11 @@ const special = {
 };
 const volume = (pages) => pages.map((p) => (typeof p === 'string' ? special[p] : sheet(p)));
 
-const whoami = [titlePage('Bagja Lazwardi', 'A short book about the man at the computer.'), ...volume(told.whoami)];
-const about = [titlePage('How I got here', 'From a closed door in 2020 to a harbour, by way of a toll road.'), ...volume(told.about)];
+const whoami = [titlePage('Bagja Lazwardi', 'Buku pendek tentang orang yang duduk di depan komputer itu.'), ...volume(told.whoami)];
+const about = [titlePage('Perjalanan Saya', 'Dari pintu yang tertutup di tahun 2020 sampai ke pelabuhan, lewat jalan tol.'), ...volume(told.about)];
 
 const capabilityPages = [
-  titlePage('Capabilities', 'What I can take off your desk, and how I would go about it.'),
+  titlePage('Keahlian', 'Apa yang bisa saya angkat dari mejamu, dan bagaimana saya mengerjakannya.'),
   ...capabilities.flatMap((c) => {
     const t = told.capabilityStories[c.name];
     return [
@@ -451,7 +451,7 @@ const capabilityPages = [
 ];
 
 const stackPages = [
-  titlePage('Stack', 'The tools on the bench, and what each of them is for.'),
+  titlePage('Perkakas', 'Alat-alat di atas meja kerja, dan kegunaannya masing-masing.'),
   ...told.stackIntro.map((p) => sheet(p)),
   ...stack.flatMap((g) => [
     {
@@ -468,15 +468,15 @@ const stackPages = [
   sheet(told.stackEnd),
 ];
 
-const OPEN = { systems: 'Open the system', data: 'Open the project', demo: 'Open the demo' };
+const OPEN = { systems: 'Buka sistemnya', data: 'Buka proyeknya', demo: 'Buka demonya' };
 const half = Math.ceil(projects.length / 2);
 const PROJECT_PAGE = 3; // title, two contents pages, then a spread each
 const contents = (list, offset) => ({
-  text: `Contents: ${list.map((p) => p.title).join(', ')}`,
+  text: `Daftar isi: ${list.map((p) => p.title).join(', ')}`,
   links: list.map((p, i) => ({ label: p.title, goto: PROJECT_PAGE + (offset + i) * 2 })),
   draw(ink) {
     ink.y = 180;
-    ink.title(offset ? 'Demos' : 'Contents', 60);
+    ink.title(offset ? 'Demo' : 'Daftar isi', 60);
     list.forEach((p, i) => {
       const page = PROJECT_PAGE + (offset + i) * 2;
       const { ctx } = ink;
@@ -494,7 +494,7 @@ const contents = (list, offset) => ({
 });
 
 const register = [
-  titlePage('Register', `${projects.length} entries: systems in production, work with data, and demos you can take for a walk.`),
+  titlePage('Daftar Karya', `${projects.length} karya: sistem yang sudah dipakai, olahan data, dan demo yang boleh kamu coba sendiri.`),
   contents(projects.slice(0, half), 0),
   contents(projects.slice(half), half),
   ...projects.flatMap((p) => [
@@ -525,7 +525,7 @@ const register = [
       },
     },
     {
-      text: `${p.title}. ${told.projectStories[p.ref].story.join(' ')} Built with ${p.tech.join(', ')}.`,
+      text: `${p.title}. ${told.projectStories[p.ref].story.join(' ')} Dibuat dengan ${p.tech.join(', ')}.`,
       links: [{ label: `${OPEN[p.category]} ↗`, href: p.href }],
       draw(ink) {
         ink.y = 176;
@@ -541,11 +541,11 @@ const register = [
   ]),
 ];
 
-const contact = [titlePage('Contact', 'Have a system that needs building?'), ...volume(told.contactPages)];
+const contact = [titlePage('Kontak', 'Punya sistem yang perlu dibangun?'), ...volume(told.contactPages)];
 
 /** Page 0 is a right-hand page and the last one a left-hand page, so counts are even. */
 const even = (pages) => (pages.length % 2 ? [...pages, {
-  text: 'End of volume.',
+  text: 'Akhir buku.',
   draw(ink) {
     ink.y = 480;
     blocks.sketch(ink, 'anchor', 420);
@@ -553,10 +553,10 @@ const even = (pages) => (pages.length % 2 ? [...pages, {
 }] : pages);
 
 export const BOOKS = [
-  { key: 'whoami', title: 'Whoami', cover: '#1f4d53', end: '#d98a2b', pages: even(whoami) },
-  { key: 'about', title: 'How I got here', cover: '#7a2b22', end: '#d9c49a', pages: even(about) },
-  { key: 'capabilities', title: 'Capabilities', cover: '#b9812a', end: '#2c4a4d', pages: even(capabilityPages) },
-  { key: 'stack', title: 'Stack', cover: '#263650', end: '#c4562f', pages: even(stackPages) },
-  { key: 'register', title: 'Register', cover: '#33452f', end: '#d6a548', pages: even(register) },
-  { key: 'contact', title: 'Contact', cover: '#c4562f', end: '#1f3f45', pages: even(contact) },
+  { key: 'whoami', title: 'Siapa Saya', cover: '#1f4d53', end: '#d98a2b', pages: even(whoami) },
+  { key: 'about', title: 'Perjalanan Saya', cover: '#7a2b22', end: '#d9c49a', pages: even(about) },
+  { key: 'capabilities', title: 'Keahlian', cover: '#b9812a', end: '#2c4a4d', pages: even(capabilityPages) },
+  { key: 'stack', title: 'Perkakas', cover: '#263650', end: '#c4562f', pages: even(stackPages) },
+  { key: 'register', title: 'Daftar Karya', cover: '#33452f', end: '#d6a548', pages: even(register) },
+  { key: 'contact', title: 'Kontak', cover: '#c4562f', end: '#1f3f45', pages: even(contact) },
 ];

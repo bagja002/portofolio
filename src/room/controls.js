@@ -1,4 +1,4 @@
-/** Keyboard, mouse (pointer lock or drag) and touch, reduced to one input state. */
+/** Keyboard, mouse (pointer lock or drag), and on touch screens a thumb stick, reduced to one input state. */
 const KEYS = {
   KeyW: 'up', ArrowUp: 'up', KeyS: 'down', ArrowDown: 'down',
   KeyA: 'left', ArrowLeft: 'left', KeyD: 'right', ArrowRight: 'right',
@@ -10,6 +10,7 @@ export function createControls(canvas, { onLook, onKey, onPrimary, onLock, isWal
   const stick = { x: 0, z: 0 };
   let drag = null;
   let joy = null;
+  let pad = null;                              // the thumb stick on screen, while there is one
   const ac = new AbortController();
   const on = (el, type, fn, opts = {}) => el.addEventListener(type, fn, { signal: ac.signal, ...opts });
   const locked = () => document.pointerLockElement === canvas;
@@ -32,12 +33,25 @@ export function createControls(canvas, { onLook, onKey, onPrimary, onLock, isWal
   on(window, 'blur', () => held.clear());
   on(document, 'pointerlockchange', () => onLock(locked()));
 
+  const tilt = (x, z) => {
+    stick.x = x;
+    stick.z = z;
+    pad?.el.style.setProperty('--x', x);
+    pad?.el.style.setProperty('--y', -z);
+  };
+  const push = (e) => {
+    const dx = (e.clientX - joy.x) / joy.reach;
+    const dy = (e.clientY - joy.y) / joy.reach;
+    const len = Math.hypot(dx, dy);
+    if (len < 0.12) tilt(0, 0);                // a resting thumb is not a step
+    else tilt(dx / Math.max(1, len), -dy / Math.max(1, len));
+  };
+
   on(canvas, 'pointerdown', (e) => {
     if (!isWalking()) return;
     if (e.pointerType === 'touch') {
       canvas.setPointerCapture(e.pointerId);
-      if (e.clientX < window.innerWidth * 0.45 && !joy) joy = { id: e.pointerId, x: e.clientX, y: e.clientY };
-      else drag = { id: e.pointerId, x: e.clientX, y: e.clientY, moved: 0 };
+      drag ??= { id: e.pointerId, x: e.clientX, y: e.clientY, moved: 0 };
       return;
     }
     if (locked()) {
@@ -53,26 +67,22 @@ export function createControls(canvas, { onLook, onKey, onPrimary, onLock, isWal
       return;
     }
     if (joy?.id === e.pointerId) {
-      const dx = (e.clientX - joy.x) / 56;
-      const dy = (e.clientY - joy.y) / 56;
-      const len = Math.max(1, Math.hypot(dx, dy));
-      stick.x = dx / len;
-      stick.z = -dy / len;
+      push(e);
     } else if (drag?.id === e.pointerId) {
       const dx = e.clientX - drag.x;
       const dy = e.clientY - drag.y;
       drag.moved += Math.abs(dx) + Math.abs(dy);
       drag.x = e.clientX;
       drag.y = e.clientY;
-      const k = e.pointerType === 'touch' ? 0.0052 : 0.0036;
-      onLook(-dx * k, -dy * k);
+      // A finger turns the head its own way, as in any phone game; a mouse drags the scene.
+      const k = e.pointerType === 'touch' ? 0.0052 : -0.0036;
+      onLook(dx * k, dy * k);
     }
   });
   const end = (e) => {
     if (joy?.id === e.pointerId) {
       joy = null;
-      stick.x = 0;
-      stick.z = 0;
+      tilt(0, 0);
     }
     if (drag?.id === e.pointerId) {
       if (e.pointerType === 'touch' && drag.moved < 8 && e.type === 'pointerup') onPrimary();
@@ -94,10 +104,24 @@ export function createControls(canvas, { onLook, onKey, onPrimary, onLock, isWal
     },
     release() {
       held.clear();
-      stick.x = 0;
-      stick.z = 0;
+      tilt(0, 0);
       joy = null;
       drag = null;
+    },
+    /** Hand over the on-screen stick when it appears, and null when it goes. */
+    stick(el) {
+      pad?.off.abort();
+      joy = null;
+      tilt(0, 0);
+      pad = el && { el, off: new AbortController() };
+      el?.addEventListener('pointerdown', (e) => {
+        if (joy || !isWalking()) return;
+        e.preventDefault();
+        el.setPointerCapture(e.pointerId);
+        const r = el.getBoundingClientRect();
+        joy = { id: e.pointerId, x: r.left + r.width / 2, y: r.top + r.height / 2, reach: r.width * 0.34 };
+        push(e);
+      }, { signal: pad.off.signal });
     },
     read() {
       const x = (held.has('right') ? 1 : 0) - (held.has('left') ? 1 : 0) + stick.x;
@@ -111,6 +135,7 @@ export function createControls(canvas, { onLook, onKey, onPrimary, onLock, isWal
     },
     dispose() {
       api.unlock();
+      pad?.off.abort();
       ac.abort();
     },
   };

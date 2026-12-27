@@ -127,7 +127,7 @@ export const sketches = {
   /** Five desks, one sentence. */
   chain(ctx, w, h) {
     const p = pen(ctx);
-    const words = ['request', 'approve', 'contract', 'deliver', 'invoice'];
+    const words = ['ajukan', 'setujui', 'kontrak', 'kirim', 'tagih'];
     words.forEach((t, i) => {
       const x = w * (0.02 + i * 0.196);
       const y = h * (i % 2 ? 0.46 : 0.14);
@@ -207,7 +207,7 @@ export const sketches = {
     p.box(w * 0.16, h * 0.04, w * 0.6, h * 0.9, { fill: '#fbf6ea' });
     ctx.fillStyle = INK;
     ctx.font = 'italic 400 32px "IBM Plex Serif", Georgia, serif';
-    ['Dear Bagja,', 'every Friday, eleven people', 'fill in the same table by hand.', 'On Monday nobody believes it.', 'Can we talk?'].forEach((t, i) => ctx.fillText(t, w * 0.2, h * 0.16 + i * 49));
+    ['Halo Bagja,', 'tiap Jumat, sebelas orang', 'mengisi tabel yang sama.', 'Senin, tidak ada yang percaya.', 'Bisa ngobrol?'].forEach((t, i) => ctx.fillText(t, w * 0.2, h * 0.16 + i * 49));
     p.line([[w * 0.2, h * 0.79], [w * 0.3, h * 0.74], [w * 0.27, h * 0.83], [w * 0.4, h * 0.77], [w * 0.47, h * 0.8]], { color: SPOT, w: 4 });
     ctx.restore();
     p.line([[w * 0.72, h * 0.86], [w * 0.95, h * 0.34]], { w: 15, color: SPOT }).line([[w * 0.72, h * 0.86], [w * 0.7, h * 0.93]], { w: 6 });
@@ -223,7 +223,7 @@ export const sketches = {
     p.box(w * 0.2, h * 0.32, w * 0.6, h * 0.13, { fill: INK });
     ctx.fillStyle = '#efe6d1';
     ctx.font = '600 42px "IBM Plex Serif", Georgia, serif';
-    ctx.fillText('Bagja’s Garage', w * 0.5 - ctx.measureText('Bagja’s Garage').width / 2, h * 0.385 + 14);
+    ctx.fillText('Garasi Bagja', w * 0.5 - ctx.measureText('Garasi Bagja').width / 2, h * 0.385 + 14);
     p.box(w * 0.3, h * 0.5, w * 0.4, h * 0.34, { fill: '#f3cf86' });
     [0.52, 0.55, 0.58].forEach((y) => p.line([[w * 0.3, h * y], [w * 0.7, h * y]], { twice: false, w: 2.5 }));
     p.box(w * 0.42, h * 0.74, w * 0.2, h * 0.1, { fill: SHADE }).box(w * 0.5, h * 0.66, w * 0.08, h * 0.08, { fill: '#efe6d1' });

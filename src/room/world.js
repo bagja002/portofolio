@@ -737,7 +737,7 @@ export function createWorld(canvas, emit) {
       const dz = to.z - player.z;
       const bearing = Math.atan2(-dx, -dz) - player.yaw;
       tell = {
-        text: step === 'books' ? goals.books.replace('%', `${read.size} of ${slots.length}`) : goals[step],
+        text: step === 'books' ? goals.books.replace('%', `${read.size} dari ${slots.length}`) : goals[step],
         far: Math.round(Math.hypot(dx, dz)),
         turn: Math.round((Math.atan2(Math.sin(bearing), Math.cos(bearing)) * -180) / Math.PI / 10) * 10,
       };
@@ -902,6 +902,7 @@ export function createWorld(canvas, emit) {
   return {
     start, openBook, closeBook, turn, follow, toggleView, toggleSound,
     resume: () => controls.lock(),
+    stick: (el) => controls.stick(el),
     act,
     /** Read-only peek for automated checks. */
     inspect: () => ({ phase, view, x: player?.x, y: player?.y, z: player?.z, yaw: player?.yaw, speed: player?.speed, step, line, near: near?.def.key, spread: reading?.slot.book.spread, open: reading?.slot.book.open, ratio, calls: renderer.info.render.calls }),

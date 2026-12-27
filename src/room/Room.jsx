@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { BOOKS } from './pages';
 import { createWorld } from './world';
 import './room.css';
@@ -39,25 +39,27 @@ export default function Room({ onFail }) {
     e.currentTarget.blur();
     fn(world.current);
   };
+  // Stable, or every HUD update would let go of the thumb.
+  const stick = useCallback((el) => world.current?.stick(el), []);
   const near = BOOKS.find((b) => b.key === s.near);
   const r = s.reading;
 
   return (
     <div className={`room phase-${s.phase}`}>
-      <canvas ref={canvas} className="room-canvas" aria-label="A fishing boat moored at a harbour quay. Walk ashore to Bagja’s Garage, a cluttered hall where Bagja works and six books hold the portfolio." />
+      <canvas ref={canvas} className="room-canvas" aria-label="Kapal ikan yang sandar di dermaga. Turun dan berjalanlah ke Garasi Bagja, gudang berantakan tempat Bagja bekerja dan enam buku berisi portofolionya." />
 
-      <h1 className="sr-only">Bagja Lazwardi, backend and systems engineer</h1>
+      <h1 className="sr-only">Bagja Lazwardi, pengembang backend dan sistem</h1>
 
       {s.phase === 'loading' && (
         <div className="loader" role="status">
           <p className="loader-name">Bagja Lazwardi</p>
           <div className="loader-bar"><i style={{ transform: `scaleX(${s.progress})` }} /></div>
-          <p>coming alongside</p>
+          <p>kapal sedang merapat</p>
         </div>
       )}
 
       {s.phase !== 'loading' && (
-        <nav className="shelf" aria-label="Books">
+        <nav className="shelf" aria-label="Buku">
           {BOOKS.map((b, i) => (
             <button
               key={b.key}
@@ -76,9 +78,9 @@ export default function Room({ onFail }) {
 
       {s.phase === 'ready' && (
         <div className="intro">
-          <p>You have come by fishing boat to see an engineer. His garage is across the quay.</p>
-          <button type="button" className="go" onClick={run((w) => w.start(!touch))}>Go ashore</button>
-          <a href="?view=page">Read it as a page instead</a>
+          <p>Kamu datang naik kapal ikan untuk menemui seorang pengembang sistem. Garasinya di seberang dermaga.</p>
+          <button type="button" className="go" onClick={run((w) => w.start(!touch))}>Turun ke dermaga</button>
+          <a href="?view=page">Baca versi halaman biasa</a>
         </div>
       )}
 
@@ -96,23 +98,26 @@ export default function Room({ onFail }) {
             <button type="button" className="talk" onClick={run((w) => w.act())}>
               <b>Bagja</b>
               <span aria-live="polite">{s.talk.text}</span>
-              <em>{!touch && <kbd>E</kbd>}{s.talk.left ? 'Go on' : 'See you around'}</em>
+              <em>{!touch && <kbd>E</kbd>}{s.talk.left ? 'Lanjut' : 'Sampai nanti'}</em>
             </button>
           )}
           {s.near === 'bagja' && !s.talk && (
             <button type="button" className="prompt" onClick={run((w) => w.act())}>
               {!touch && <kbd>E</kbd>}
-              <span>Talk to <b>Bagja</b></span>
+              <span>Ngobrol dengan <b>Bagja</b></span>
             </button>
           )}
           {near && !s.talk && (
             <button type="button" className="prompt" onClick={run((w) => w.act())}>
               {!touch && <kbd>E</kbd>}
-              <span>Open <b>{near.title}</b></span>
+              <span>Buka <b>{near.title}</b></span>
             </button>
           )}
+          {touch && !s.talk && (
+            <div ref={stick} className="stick" aria-hidden="true"><i /></div>
+          )}
           {!touch && !s.locked && (
-            <button type="button" className={`resume${s.goal ? ' is-low' : ''}`} onClick={run((w) => w.resume())}>Click to look around, or drag</button>
+            <button type="button" className={`resume${s.goal ? ' is-low' : ''}`} onClick={run((w) => w.resume())}>Klik atau geser untuk melihat sekeliling</button>
           )}
         </>
       )}
@@ -134,25 +139,25 @@ export default function Room({ onFail }) {
         <div className="strip">
           {r ? (
             <>
-              <Key k="←" onClick={run((w) => w.turn(-1))}>Back</Key>
+              <Key k="←" onClick={run((w) => w.turn(-1))}>Kembali</Key>
               <span className="folio">{r.spread + 1} / {r.last + 1}</span>
-              <Key k="→" onClick={run((w) => w.turn(1))} hot>Next page</Key>
-              {!touch && <span className="hint">Drag a page to turn it</span>}
-              <Key k="Esc" onClick={run((w) => w.closeBook())}>Put it down</Key>
+              <Key k="→" onClick={run((w) => w.turn(1))} hot>Lanjut</Key>
+              {!touch && <span className="hint">Geser halaman untuk membaliknya</span>}
+              <Key k="Esc" onClick={run((w) => w.closeBook())}>Tutup buku</Key>
             </>
           ) : (
             <>
-              <Key k="V" onClick={run((w) => w.toggleView())} hot>{s.view === 'fps' ? 'Third person' : 'First person'}</Key>
+              <Key k="V" onClick={run((w) => w.toggleView())} hot>{s.view === 'fps' ? 'Orang ketiga' : 'Orang pertama'}</Key>
               {!touch && (
                 <>
-                  <Key k="WASD">Walk</Key>
-                  <Key k="Shift">Run</Key>
-                  <Key k="Space">Jump</Key>
-                  <Key k="C">Crouch</Key>
+                  <Key k="WASD">Jalan</Key>
+                  <Key k="Shift">Lari</Key>
+                  <Key k="Space">Lompat</Key>
+                  <Key k="C">Jongkok</Key>
                 </>
               )}
-              {touch && <span className="hint">Left thumb walks, right thumb looks</span>}
-              <Key k="M" onClick={run((w) => w.toggleSound())}>{s.muted ? 'Unmute' : 'Mute'}</Key>
+              {touch && <span className="hint">Analog untuk berjalan, geser layar untuk melihat</span>}
+              <Key k="M" onClick={run((w) => w.toggleSound())}>{s.muted ? 'Nyalakan suara' : 'Matikan suara'}</Key>
             </>
           )}
         </div>

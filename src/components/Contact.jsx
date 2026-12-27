@@ -13,7 +13,7 @@ export default function Contact() {
                     viewport={{ once: true, margin: '-80px' }}
                     className="cmd"
                 >
-                    mail --to bagja
+                    surel --ke bagja
                 </motion.p>
 
                 <motion.div
@@ -24,7 +24,7 @@ export default function Contact() {
                     className="mt-10"
                 >
                     <h2 className="max-w-[46ch] text-[clamp(1.3rem,3.6vw,2.1rem)] font-semibold leading-tight text-bright">
-                        Have a system that needs building?
+                        Punya sistem yang perlu dibangun?
                     </h2>
 
                     <a
@@ -52,12 +52,12 @@ export default function Contact() {
                             </div>
                         ))}
                         <div className="grid gap-x-4 sm:grid-cols-[7rem_1fr]">
-                            <dt className="text-dim">location</dt>
-                            <dd className="text-body">Jakarta, Indonesia · remote welcome</dd>
+                            <dt className="text-dim">lokasi</dt>
+                            <dd className="text-body">Jakarta, Indonesia · bisa jarak jauh</dd>
                         </div>
                         <div className="grid gap-x-4 sm:grid-cols-[7rem_1fr]">
-                            <dt className="text-dim">reply</dt>
-                            <dd className="text-body">within 24 hours, weekdays GMT+7</dd>
+                            <dt className="text-dim">balasan</dt>
+                            <dd className="text-body">dalam 24 jam, hari kerja GMT+7</dd>
                         </div>
                     </dl>
                 </motion.div>
